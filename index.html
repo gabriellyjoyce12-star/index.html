@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Achadinhos da Gabi 🛍️</title>
+    <meta name="description" content="Achadinhos da Gabi — os melhores achadinhos, descontos e produtos que realmente valem a pena!" />
+    <meta name="theme-color" content="#fff5f8" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:site_name" content="Achadinhos da Gabi" />
+    <meta property="og:title" content="Achadinhos da Gabi 🛍️" />
+    <meta property="og:description" content="Os melhores achadinhos, descontos e produtos que realmente valem a pena!" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://via.placeholder.com/1200x630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.ico" />
+
+    <style>
+        :root{
+            --bg1: #fff5f8;
+            --bg2: #f4f6f9;
+            --text: #333;
+            --muted: #777;
+            --accent: #ff4f81;
+            --buy-green: #27ae60;
+            --card-bg: #ffffff;
+            --shadow: rgba(0,0,0,0.12);
+            --radius: 12px;
+            --max-width: 480px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg1), var(--bg2));
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            text-align: center;
+        }
+
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            left: -999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+        .skip-link:focus {
+            left: 16px;
+            top: 16px;
+            width: auto;
+            height: auto;
+            padding: 8px 12px;
+            background: #000;
+            color: #fff;
+            z-index: 999;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            text-decoration: none;
+        }
+
+        /* FOTO DE PERFIL */
+        .profile-img {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        /* TÍTULO */
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        /* BOTÕES DAS LOJAS */
+        .store-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .store-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .store-btn:hover,
+        .store-btn:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+            outline: none;
+        }
+
+        /* SHOPEE */
+        .shopee {
+            background: #ee4d2d;
+        }
+
+        /* TIKTOK SHOP */
+        .tiktok {
+            background: #111111;
+        }
+
+        /* PRODUTOS */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 6px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 12px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .link-card:hover,
+        .link-card:focus {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
+            outline: none;
+        }
+
+        /* IMAGEM DO PRODUTO */
+        .link-card img {
+            width: 65px;
+            height: 65px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-right: 13px;
+        }
+
+        /* INFORMAÇÕES */
+        .link-info {
+            text-align: left;
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .link-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .link-price {
+            font-size: 0.9rem;
+            color: var(--buy-green);
+            font-weight: 700;
+        }
+
+        /* BOTÃO COMPRAR (visually) */
+        .btn-buy {
+            background: var(--accent);
+            color: white;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* RODAPÉ */
+        .footer {
+            margin-top: 30px;
+            color: #999;
+            font-size: 0.75rem;
+        }
+
+        /* CELULAR */
+        @media (max-width: 380px) {
+            body {
+                padding: 30px 12px;
+            }
+
+            .link-card img {
+                width: 55px;
+                height: 55px;
+            }
+
+            .btn-buy {
+                padding: 8px 9px;
+                font-size: 0.72rem;
+            }
+
+            .link-title {
+                font-size: 0.88rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+    <div class="container" id="main" role="main" aria-labelledby="page-title">
+
+        <header>
+            <!-- FOTO DE PERFIL -->
+            <img
+                src="https://via.placeholder.com/95"
+                alt="Foto de Perfil de Achadinhos da Gabi"
+                class="profile-img"
+                loading="lazy"
+            >
+
+            <!-- NOME -->
+            <h1 id="page-title">Achadinhos da Gabi 🛍️</h1>
+
+            <!-- DESCRIÇÃO -->
+            <p>
+                ✨ Os melhores achadinhos, descontos e produtos que realmente valem a pena!
+            </p>
+        </header>
+
+        <!-- BOTÕES DAS LOJAS -->
+        <nav class="store-buttons" aria-label="Lojas">
+            <!-- SHOPEE -->
+            <a
+                href="SEU_LINK_DE_AFILIADO_SHOPEE"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="store-btn shopee"
+                aria-label="Comprar na Shopee — abre em nova aba"
+            >
+                🛍️ Comprar na Shopee
+            </a>
+
+            <!-- TIKTOK SHOP -->
+            <a
+                href="SEU_LINK_DE_AFILIADO_TIKTOK_SHOP"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="store-btn tiktok"
+                aria-label="Comprar na TikTok Shop — abre em nova aba"
+            >
+                🎵 Comprar na TikTok Shop
+            </a>
+        </nav>
+
+        <!-- PRODUTOS -->
+        <section class="links-container" aria-label="Produtos recomendados">
+            <!-- PRODUTO 1 -->
+            <a
+                href="SEU_LINK_DO_PRODUTO_1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-card"
+                aria-label="Fone de Ouvido Bluetooth — R$120,00 — abre em nova aba"
+                itemprop="offers"
+                itemscope
+                itemtype="http://schema.org/Product"
+            >
+                <img
+                    src="https://via.placeholder.com/65"
+                    alt="Fone de Ouvido Bluetooth"
+                    loading="lazy"
+                >
+
+                <div class="link-info">
+                    <div class="link-title" itemprop="name">
+                        🎧 Fone de Ouvido Bluetooth
+                    </div>
+
+                    <div class="link-price" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+                        <meta itemprop="priceCurrency" content="BRL" />
+                        <span itemprop="price">120.00</span>
+                        <span aria-hidden="true"> R$ 120,00</span>
+                    </div>
+                </div>
+
+                <span class="btn-buy" aria-hidden="true">Comprar</span>
+            </a>
+
+            <!-- PRODUTO 2 -->
+            <a
+                href="SEU_LINK_DO_PRODUTO_2"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-card"
+                aria-label="Smartwatch Esportivo — R$250,00 — abre em nova aba"
+                itemprop="offers"
+                itemscope
+                itemtype="http://schema.org/Product"
+            >
+                <img
+                    src="https://via.placeholder.com/65"
+                    alt="Smartwatch Esportivo"
+                    loading="lazy"
+                >
+
+                <div class="link-info">
+                    <div class="link-title" itemprop="name">
+                        ⌚ Smartwatch Esportivo
+                    </div>
+
+                    <div class="link-price" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+                        <meta itemprop="priceCurrency" content="BRL" />
+                        <span itemprop="price">250.00</span>
+                        <span aria-hidden="true"> R$ 250,00</span>
+                    </div>
+                </div>
+
+                <span class="btn-buy" aria-hidden="true">Comprar</span>
+            </a>
+
+            <!-- PRODUTO 3 -->
+            <a
+                href="SEU_LINK_DO_PRODUTO_3"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-card"
+                aria-label="Suporte para Celular — R$35,00 — abre em nova aba"
+                itemprop="offers"
+                itemscope
+                itemtype="http://schema.org/Product"
+            >
+                <img
+                    src="https://via.placeholder.com/65"
+                    alt="Suporte para Celular"
+                    loading="lazy"
+                >
+
+                <div class="link-info">
+                    <div class="link-title" itemprop="name">
+                        📱 Suporte para Celular
+                    </div>
+
+                    <div class="link-price" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+                        <meta itemprop="priceCurrency" content="BRL" />
+                        <span itemprop="price">35.00</span>
+                        <span aria-hidden="true"> R$ 35,00</span>
+                    </div>
+                </div>
+
+                <span class="btn-buy" aria-hidden="true">Comprar</span>
+            </a>
+        </section>
+
+        <!-- RODAPÉ -->
+        <footer class="footer" role="contentinfo">
+            💕 Achadinhos selecionados com carinho
+        </footer>
+    </div>
+
+    <!-- JSON-LD para SEO (exemplo simples de site + produtos) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Achadinhos da Gabi",
+          "url": "https://seusite.exemplo/",
+          "description": "Achadinhos da Gabi — os melhores achadinhos e descontos"
+        },
+        {
+          "@type": "Product",
+          "name": "Fone de Ouvido Bluetooth",
+          "image": "https://via.placeholder.com/300",
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "BRL",
+            "price": "120.00",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "Smartwatch Esportivo",
+          "image": "https://via.placeholder.com/300",
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "BRL",
+            "price": "250.00",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "Suporte para Celular",
+          "image": "https://via.placeholder.com/300",
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "BRL",
+            "price": "35.00",
+            "availability": "https://schema.org/InStock"
+          }
+        }
+      ]
+    }
+    </script>
+</body>
+</html>
